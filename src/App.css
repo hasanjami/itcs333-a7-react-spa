@@ -1,0 +1,221 @@
+:root {
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --paper: #f4efe4;
+  --panel: #fffaf1;
+  --rule: #d7cbb6;
+  --accent: #9b3d1f;
+  --accent-dark: #7a2f16;
+  --ok: #215c45;
+  --danger: #8f1d1d;
+  --shadow: 0 18px 40px rgba(48, 32, 16, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(155, 61, 31, 0.08), transparent 32%),
+    linear-gradient(180deg, #efe6d4 0%, var(--paper) 42%, #e7dcc8 100%);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+.app {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.hero {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.9rem;
+}
+
+.lede,
+.empty,
+.detail-empty p,
+.item-hint,
+.status {
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  font-size: 1.05rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1rem;
+}
+
+.panel,
+.detail,
+.add-form,
+.status {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+}
+
+.panel,
+.detail,
+.add-form {
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.item-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item-button:hover,
+.item-button:focus-visible,
+.add-form button:hover,
+.add-form button:focus-visible,
+.add-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.item-button.selected {
+  border-color: var(--accent);
+  background: #fff4ea;
+}
+
+.item-name {
+  font-size: 1.05rem;
+}
+
+.item-hint {
+  font-size: 0.82rem;
+}
+
+.detail-name,
+.detail-price,
+.detail-id {
+  margin: 0.35rem 0 0;
+}
+
+.detail-name {
+  font-size: 1.35rem;
+}
+
+.detail-price {
+  font-size: 1.8rem;
+}
+
+.detail-id {
+  color: var(--muted);
+}
+
+.add-form {
+  margin-top: 1rem;
+}
+
+.add-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.add-form-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rule);
+  background: #fff;
+  font: inherit;
+}
+
+.add-form button {
+  padding: 0.7rem 1rem;
+  border: 0;
+  background: var(--accent);
+  color: #fffaf1;
+  font: inherit;
+  cursor: pointer;
+}
+
+.add-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.status {
+  padding: 0.95rem 1.1rem;
+}
+
+.status-error,
+.form-error {
+  color: var(--danger);
+}
+
+.form-error {
+  margin: 0.7rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .layout,
+  .add-form-row {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}
